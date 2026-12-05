@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> BONK Tracker | متابعة استثمارك</title>
+<style>
+:root{--bg:#0b1020;--card:#141c30;--muted:#9ba8c7;--text:#eef3ff;--green:#35d49a;--red:#ff667d;--line:#26324d;--gold:#f5c451}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182545,#0b1020 60%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial;padding:22px}
+main{max-width:1000px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:clamp(24px,4vw,36px)}.sub{color:var(--muted);margin-top:6px}
+.pill{border:1px solid #344361;border-radius:999px;padding:8px 13px;color:var(--gold);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#17213a,#121a2d);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 30px #0002}
+.label{color:var(--muted);font-size:13px}.value{font-size:clamp(22px,3vw,30px);font-weight:750;margin-top:8px;overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted);margin-top:5px}
+section{margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #344361;background:#0d1425;color:var(--text);width:100%}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+button{background:#f5c451;color:#161b2b;font-weight:700;border:0;cursor:pointer;margin-top:12px}
+button.secondary{background:#25324c;color:#eaf0ff}button.danger{background:#542434;color:#ffe2e7}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.good{color:var(--green)}.bad{color:var(--red)}.status{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+footer{color:var(--muted);font-size:12px;line-height:1.8;margin:18px 2px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:430px){body{padding:13px}.grid{grid-template-columns:1fr}.value{font-size:25px}}
+</style></head>
+<body><main>
+<div class="head"><div><h1>🪙 BONK Tracker</h1><div class="sub">لوحة متابعة سعر BONK وحساب أداء مشترياتك</div></div><span class="pill" id="live">● جاري الاتصال بالسعر…</span></div>
+<div class="grid">
+<div class="card"><div class="label">سعر BONK الحالي (USD)</div><div class="value" id="price">—</div><div class="small" id="updated">تحديث تلقائي كل 30 ثانية</div></div>
+<div class="card"><div class="label">قيمة محفظتك الحالية</div><div class="value" id="value">—</div><div class="small">بالدولار الأمريكي</div></div>
+<div class="card"><div class="label">صافي الربح / الخسارة</div><div class="value" id="pnl">—</div><div class="small" id="pct">—</div></div>
+</div>
+<section class="two">
+<div class="card"><h3>إضافة عملية شراء</h3><label>كمية BONK التي اشتريتها</label><input id="qty" type="number" min="0" step="any" placeholder="مثال: 2500000">
+<label>المبلغ الإجمالي الذي دفعته (USD)</label><input id="cost" type="number" min="0" step="any" placeholder="مثال: 35">
+<label>ملاحظة (اختياري)</label><input id="note" placeholder="مثال: شراء أول">
+<button id="add">إضافة إلى سجل المشتريات</button><div class="status">يُحسب متوسط سعر الشراء تلقائيًا من المبلغ والكمية.</div></div>
+<div class="card"><h3>ملخص الاستثمار</h3><div class="label">إجمالي الكمية</div><div class="value" id="totalQty">0 BONK</div><label>إجمالي المبلغ المستثمر</label><div class="value" id="totalCost">$0.00</div><label>متوسط سعر شراء العملة</label><div class="value" id="avg">—</div><div class="status">بيانات العمليات تحفظ محليًا في متصفح هذا الجهاز.</div><button class="secondary" id="export">تصدير سجل CSV</button><button class="danger" id="clear">مسح جميع العمليات</button></div>
+</section>
+<section class="card"><h3>سجل عمليات الشراء</h3><div style="overflow-x:auto"><table><thead><tr><th>التاريخ</th><th>الكمية</th><th>المبلغ</th><th>سعر الشراء</th><th>ملاحظة</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6" class="small">لا توجد عمليات بعد.</td></tr></tbody></table></div></section>
+<footer>السعر المباشر مقدم من CoinGecko عبر الإنترنت، وقد يتأخر أو يتعذر بسبب حدود الخدمة. هذا الموقع أداة حساب ومتابعة فقط وليس توصية استثمارية. التحويل إلى الريال غير مضاف؛ الأرقام المعروضة بالدولار.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let price=null,buys=JSON.parse(localStorage.getItem('bonkBuys')||'[]');
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=n=>'$'+fmt(n, n<1?6:2);
+function save(){localStorage.setItem('bonkBuys',JSON.stringify(buys));render()}
+function totals(){return buys.reduce((a,b)=>({q:a.q+b.q,c:a.c+b.c}),{q:0,c:0})}
+function render(){let t=totals(),v=price===null?null:t.q*price,p=v===null?null:v-t.c,pc=t.c?p/t.c*100:null;
+$('totalQty').textContent=fmt(t.q,4)+' BONK';$('totalCost').textContent=usd(t.c);$('avg').textContent=t.q?usd(t.c/t.q):'—';
+$('value').textContent=v===null?'—':usd(v);$('pnl').textContent=p===null?'—':(p>=0?'+':'')+usd(p);$('pct').textContent=pc===null?'أدخل عمليات الشراء لعرض النسبة':(pc>=0?'ربح ':'خسارة ')+fmt(Math.abs(pc),2)+'%';
+$('pnl').className='value '+(p===null?'':p>=0?'good':'bad');$('pct').className='small '+(p===null?'':p>=0?'good':'bad');
+$('rows').innerHTML=buys.length?buys.map((b,i)=>`<tr><td>${new Date(b.date).toLocaleDateString('ar-SA')}</td><td>${fmt(b.q,4)}</td><td>${usd(b.c)}</td><td>${usd(b.c/b.q)}</td><td>${esc(b.note||'—')}</td><td><button class="danger" style="margin:0;padding:6px" onclick="del(${i})">حذف</button></td></tr>`).join(''):'<tr><td colspan="6" class="small">لا توجد عمليات بعد.</td></tr>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.del=i=>{buys.splice(i,1);save()};
+$('add').onclick=()=>{let q=+$('qty').value,c=+$('cost').value;if(!(q>0&&c>0)){alert('أدخل كمية ومبلغًا صحيحين أكبر من صفر.');return}buys.push({q,c,note:$('note').value,date:new Date().toISOString()});$('qty').value=$('cost').value=$('note').value='';save()};
+$('clear').onclick=()=>{if(confirm('هل تريد حذف جميع عمليات الشراء؟')){buys=[];save()}};
+$('export').onclick=()=>{let csv='Date,Quantity,Cost USD,Unit price USD,Note\\n'+buys.map(b=>[b.date,b.q,b.c,b.c/b.q,'"'+(b.note||'').replaceAll('"','""')+'"'].join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bonk-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
+async function fetchPrice(){try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bonk&vs_currencies=usd');if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(!j.bonk||typeof j.bonk.usd!=='number')throw Error('No price');price=j.bonk.usd;$('price').textContent=usd(price);$('live').textContent='● السعر متصل';$('live').style.color='#35d49a';$('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA');render()}catch(e){$('live').textContent='● تعذر جلب السعر';$('live').style.color='#ff667d';$('updated').textContent='تحقق من الإنترنت أو أعد المحاولة لاحقًا.'}}
+render();fetchPrice();setInterval(fetchPrice,30000);
+</script></body></html>
